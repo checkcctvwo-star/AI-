@@ -1,0 +1,566 @@
+/* ============================================
+   AI 语法老师 — 设置页面样式
+   ============================================ */
+
+body {
+    background: var(--bg-gradient);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.options-container {
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+.options-header {
+    text-align: center;
+    padding: 24px 0 32px;
+}
+
+.options-header .logo {
+    font-size: 48px;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.options-header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--primary), #6366f1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ====== 设置分组 ====== */
+.settings-section {
+    background: var(--card-bg);
+    border-radius: var(--card-radius);
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--card-shadow);
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.section-icon {
+    font-size: 20px;
+}
+
+/* ====== 表单项 ====== */
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group:last-child {
+    margin-bottom: 0;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+}
+
+.form-group input[type="text"],
+.form-group input[type="url"],
+.form-group input[type="password"],
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid var(--border-medium);
+    border-radius: var(--radius-md);
+    background: var(--card-bg);
+    font-size: 14px;
+    font-family: var(--font-family);
+    color: var(--text-primary);
+    transition: all var(--transition-fast);
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(124, 92, 252, 0.1);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+    line-height: 1.6;
+}
+
+.form-group .hint {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* 密码显隐切换 */
+.input-with-toggle {
+    position: relative;
+    display: flex;
+}
+
+.input-with-toggle input {
+    flex: 1;
+    padding-right: 40px;
+}
+
+.toggle-visibility {
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 16px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.toggle-visibility:hover {
+    background: rgba(124, 92, 252, 0.08);
+}
+
+/* Range slider */
+.form-group input[type="range"] {
+    width: 100%;
+    -webkit-appearance: none;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--border-medium);
+    outline: none;
+    border: none;
+    padding: 0;
+}
+
+.form-group input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--primary);
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(124, 92, 252, 0.3);
+}
+
+/* ====== 按钮 ====== */
+.btn-small {
+    margin-top: 8px;
+    padding: 6px 14px;
+    border: 1.5px solid var(--border-medium);
+    border-radius: var(--radius-full);
+    background: transparent;
+    font-size: 13px;
+    color: var(--primary);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.btn-small:hover {
+    background: rgba(124, 92, 252, 0.08);
+}
+
+.btn-secondary {
+    padding: 8px 18px;
+    border: 1.5px solid var(--border-medium);
+    border-radius: var(--radius-full);
+    background: transparent;
+    font-size: 13px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.btn-secondary:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+/* ====== 快捷键 ====== */
+.shortcut-info {
+    text-align: center;
+}
+
+.shortcut-display {
+    margin-bottom: 12px;
+}
+
+.shortcut-display kbd {
+    display: inline-block;
+    padding: 6px 14px;
+    font-size: 15px;
+    font-family: var(--font-mono);
+    background: linear-gradient(135deg, #f0ecff, #e8e0ff);
+    border: 1px solid var(--border-medium);
+    border-radius: 8px;
+    color: var(--primary-dark);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+    margin: 0 2px;
+}
+
+.shortcut-info p {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+}
+
+/* ====== 保存区域 ====== */
+.save-area {
+    text-align: center;
+    padding: 24px 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.btn-primary {
+    padding: 12px 36px;
+    border: none;
+    border-radius: var(--radius-full);
+    background: linear-gradient(135deg, var(--primary), #6366f1);
+    font-size: 15px;
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    box-shadow: 0 4px 14px rgba(124, 92, 252, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(124, 92, 252, 0.4);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.save-status {
+    font-size: 13px;
+    color: #22c55e;
+    font-weight: 500;
+    opacity: 0;
+    transition: opacity var(--transition-normal);
+}
+
+
+.save-status.show {
+    opacity: 1;
+}
+
+/* ====== 阅读样式预设卡片 ====== */
+.read-presets {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+}
+
+.read-preset-card {
+    border: 1.5px solid var(--border-medium);
+    border-radius: var(--radius-md);
+    padding: 10px 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    background: var(--card-bg);
+}
+
+.read-preset-card:hover {
+    border-color: var(--primary-light);
+    background: rgba(124, 92, 252, 0.04);
+}
+
+.read-preset-card.active {
+    border-color: var(--primary);
+    background: rgba(124, 92, 252, 0.08);
+    box-shadow: 0 0 0 2px rgba(124, 92, 252, 0.18);
+}
+
+.rp-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 2px;
+}
+
+.read-preset-card.active .rp-name {
+    color: var(--primary-dark);
+}
+
+.rp-desc {
+    font-size: 11px;
+    font-family: var(--font-mono);
+    color: var(--text-secondary);
+    margin-bottom: 2px;
+}
+
+.rp-scene {
+    font-size: 10px;
+    color: var(--text-muted);
+}
+
+/* ============================================
+   UI 主题选择卡
+   ============================================ */
+.theme-cards {
+    display: flex;
+    gap: 10px;
+}
+
+.theme-card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 14px 8px;
+    border-radius: var(--radius-md);
+    border: 1.5px solid var(--border-light);
+    background: var(--card-bg);
+    cursor: pointer;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+}
+
+.theme-card:hover {
+    border-color: var(--primary);
+    background: rgba(124, 92, 252, 0.05);
+}
+
+.theme-card.active {
+    border-color: var(--primary);
+    background: rgba(124, 92, 252, 0.08);
+    box-shadow: 0 0 0 2px rgba(124, 92, 252, 0.18);
+}
+
+.theme-card-icon {
+    font-size: 22px;
+}
+
+.theme-card-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.theme-card.active .theme-card-name {
+    color: var(--primary);
+}
+
+/* ============================================
+   批注颜色主题选择卡
+   ============================================ */
+.anno-theme-cards {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.anno-theme-card {
+    flex: 1;
+    min-width: 90px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 8px;
+    border-radius: var(--radius-md);
+    border: 1.5px solid var(--border-light);
+    background: var(--card-bg);
+    cursor: pointer;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.anno-theme-card:hover {
+    border-color: var(--primary);
+}
+
+.anno-theme-card.active {
+    border-color: var(--primary);
+    background: rgba(124, 92, 252, 0.07);
+    box-shadow: 0 0 0 2px rgba(124, 92, 252, 0.16);
+}
+
+.anno-theme-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.anno-theme-card.active .anno-theme-name {
+    color: var(--primary);
+}
+
+.anno-swatches {
+    display: flex;
+    gap: 3px;
+}
+
+.swatch {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+/* 提示词合并预览 */
+.prompt-preview-details {
+    margin-top: 8px;
+}
+
+.prompt-preview-details summary {
+    cursor: pointer;
+    font-size: 12px;
+    color: var(--text-secondary);
+    user-select: none;
+    padding: 4px 0;
+}
+
+.prompt-preview {
+    margin-top: 8px;
+    padding: 12px;
+    background: var(--bg-main);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    font-family: var(--font-mono);
+    color: var(--text-secondary);
+    white-space: pre-wrap;
+    word-break: break-word;
+    max-height: 300px;
+    overflow-y: auto;
+    line-height: 1.6;
+}
+
+/* 快捷键行 */
+.shortcut-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 4px;
+}
+
+.shortcut-row p {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+/* ============================================
+   夜间模式 — options 页面表单适配
+   ============================================ */
+[data-theme="dark"] input,
+[data-theme="dark"] select,
+[data-theme="dark"] textarea {
+    background: #3a3a3c;
+    color: var(--text-primary);
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+[data-theme="dark"] input::placeholder,
+[data-theme="dark"] textarea::placeholder {
+    color: #636366;
+}
+
+[data-theme="dark"] .settings-section {
+    background: #2c2c2e;
+    border-color: rgba(255, 255, 255, 0.07);
+}
+
+[data-theme="dark"] .hint {
+    color: #636366;
+}
+
+[data-theme="dark"] .read-preset-card,
+[data-theme="dark"] .theme-card,
+[data-theme="dark"] .anno-theme-card {
+    background: #3a3a3c;
+    border-color: rgba(255, 255, 255, 0.10);
+}
+
+[data-theme="dark"] .prompt-preview {
+    background: #1c1c1e;
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+/* ============================================
+   硅基流动推荐小贴士
+   ============================================ */
+.sfcf-tip {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    margin-top: 7px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    background: rgba(16, 185, 129, 0.08);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.sfcf-tip-icon {
+    flex-shrink: 0;
+    font-size: 13px;
+    margin-top: 1px;
+}
+
+.sfcf-tip-text {
+    color: var(--text-secondary);
+}
+
+.sfcf-link {
+    color: #059669;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.sfcf-link:hover {
+    text-decoration: underline;
+}
+
+.sfcf-tip code {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 1px 4px;
+    border-radius: 4px;
+    background: rgba(5, 150, 105, 0.12);
+    color: #059669;
+}
+
+[data-theme="dark"] .sfcf-tip {
+    background: rgba(16, 185, 129, 0.06);
+    border-color: rgba(16, 185, 129, 0.15);
+}
+
+[data-theme="dark"] .sfcf-link,
+[data-theme="dark"] .sfcf-tip code {
+    color: #34d399;
+}
+
+[data-theme="dark"] .sfcf-tip code {
+    background: rgba(52, 211, 153, 0.1);
+}

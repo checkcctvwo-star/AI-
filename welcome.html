@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>欢迎使用 AI 英语精读助手</title>
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #e8e0ff 0%, #d4e8ff 50%, #e8f4f8 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            overflow-x: hidden;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 24px;
+            box-shadow: 0 8px 40px rgba(124, 92, 252, 0.12);
+            max-width: 560px;
+            width: 100%;
+            padding: 40px 36px 36px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+
+        .hero-emoji {
+            font-size: 56px;
+            display: block;
+            margin-bottom: 14px;
+            animation: bounceIn 0.6s ease;
+        }
+
+        .hero h1 {
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #7c5cfc, #6366f1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+
+        .hero p {
+            font-size: 14px;
+            color: #5a5a7a;
+            line-height: 1.7;
+        }
+
+        /* 步骤列表 */
+        .steps {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            counter-reset: step;
+        }
+
+        .step {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 16px;
+            border-radius: 16px;
+            border: 1.5px solid rgba(124, 92, 252, 0.1);
+            background: rgba(124, 92, 252, 0.03);
+            cursor: default;
+            transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+            animation: slideIn 0.4s ease both;
+        }
+
+        .step:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .step:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .step:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .step.completed {
+            border-color: rgba(34, 197, 94, 0.4);
+            background: rgba(34, 197, 94, 0.05);
+        }
+
+        .step-num {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #7c5cfc, #6366f1);
+            color: #fff;
+            font-size: 14px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: background 0.3s;
+        }
+
+        .step.completed .step-num {
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+        }
+
+        .step-num::after {
+            content: counter(step);
+            counter-increment: step;
+        }
+
+        .step.completed .step-num::after {
+            content: '✓';
+        }
+
+        .step-content h3 {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 4px;
+        }
+
+        .step-content p {
+            font-size: 13px;
+            color: #5a5a7a;
+            line-height: 1.6;
+        }
+
+        .step-content kbd {
+            display: inline-block;
+            padding: 1px 7px;
+            font-size: 11px;
+            font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
+            background: linear-gradient(135deg, #f0ecff, #e8e0ff);
+            border: 1px solid rgba(124, 92, 252, 0.25);
+            border-radius: 6px;
+            color: #5b3fd4;
+        }
+
+        .step-content a {
+            color: #059669;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .step-content a:hover {
+            text-decoration: underline;
+        }
+
+        .sfcf-hint {
+            margin-top: 6px;
+            padding: 6px 10px;
+            border-radius: 8px;
+            background: rgba(16, 185, 129, 0.08);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            font-size: 12px;
+            color: #5a5a7a;
+        }
+
+        /* 底部按钮 */
+        .footer {
+            margin-top: 28px;
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+        }
+
+        .btn-secondary {
+            padding: 10px 20px;
+            border-radius: 12px;
+            border: 1.5px solid rgba(124, 92, 252, 0.2);
+            background: transparent;
+            color: #7c5cfc;
+            font-size: 14px;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(124, 92, 252, 0.06);
+        }
+
+        .btn-primary {
+            padding: 10px 24px;
+            border-radius: 12px;
+            border: none;
+            background: linear-gradient(135deg, #7c5cfc, #6366f1);
+            color: #fff;
+            font-size: 14px;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(124, 92, 252, 0.28);
+            transition: opacity 0.2s, transform 0.15s;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        /* 彩花画布 */
+        #confettiCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+            display: none;
+        }
+
+        /* 成功状态 */
+        .success-msg {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .success-msg .big-emoji {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+
+        .success-msg h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 8px;
+        }
+
+        .success-msg p {
+            font-size: 14px;
+            color: #5a5a7a;
+        }
+
+        /* 动画 */
+        @keyframes bounceIn {
+            0% {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+
+            70% {
+                transform: scale(1.08);
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(12px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="confettiCanvas"></canvas>
+
+    <div class="card">
+        <!-- 主内容 -->
+        <div id="mainContent">
+            <div class="hero">
+                <span class="hero-emoji">🎓</span>
+                <h1>欢迎使用 AI 英语精读助手</h1>
+                <p>专为爱看外网视频的英语学习者打造<br>三步配置，开始 AI 精读之旅</p>
+            </div>
+
+            <div class="steps">
+                <!-- 步骤 1 -->
+                <div class="step" id="step1">
+                    <div class="step-num"></div>
+                    <div class="step-content">
+                        <h3>⚙️ 配置 API Key</h3>
+                        <p>点击右上角扩展图标 → 设置，填入你的 API Key</p>
+                        <div class="sfcf-hint">
+                            🎁 没有 Key？<a href="https://cloud.siliconflow.cn/i/Pr2IU6mA"
+                                target="_blank">注册硅基流动</a>，新用户可领免费额度，邀请码 <strong>Pr2IU6mA</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 步骤 2 -->
+                <div class="step" id="step2">
+                    <div class="step-num"></div>
+                    <div class="step-content">
+                        <h3>🎬 打开 YouTube</h3>
+                        <p>前往 YouTube，打开任意带英文字幕的视频<br>
+                            按 <kbd>Alt</kbd> + <kbd>G</kbd> 呼出 AI 老师侧边栏</p>
+                    </div>
+                </div>
+
+                <!-- 步骤 3 -->
+                <div class="step" id="step3">
+                    <div class="step-num"></div>
+                    <div class="step-content">
+                        <h3>📝 捕获字幕，开始学习</h3>
+                        <p>遇到不懂的句子时，按 <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd><br>
+                            AI 老师会自动为你拆解语法、翻译讲解 ✨</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer">
+                <button class="btn-secondary" id="openSettings">去填写 API Key →</button>
+                <button class="btn-primary" id="doneBtn">配置完成，开始使用 🚀</button>
+            </div>
+        </div>
+
+        <!-- 成功提示 -->
+        <div class="success-msg" id="successMsg">
+            <div class="big-emoji">🎉</div>
+            <h2>配置成功！</h2>
+            <p>现在前往 YouTube，按 <strong>Alt+G</strong> 唤醒你的 AI 语法老师</p>
+            <div class="footer" style="justify-content:center; margin-top:20px;">
+                <button class="btn-primary" id="goYoutube">打开 YouTube ▶</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="welcome.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 语法老师</title>
+  <link rel="stylesheet" href="styles/shared.css">
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+
+<body>
+  <!-- 顶部导航 -->
+  <header class="header">
+    <div class="header-left">
+      <!-- 返回按钮（详情模式下显示） -->
+      <button class="back-btn" id="backBtn" title="返回列表">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+        返回
+      </button>
+      <span class="header-icon">🎓</span>
+      <h1 class="header-title">AI 老师</h1>
+    </div>
+    <div class="header-right">
+      <button class="icon-btn" id="clearBtn" title="清空对话">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="3 6 5 6 21 6"></polyline>
+          <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+        </svg>
+      </button>
+      <button class="icon-btn" id="settingsBtn" title="设置">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path
+            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+          </path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- 双层视图容器 -->
+  <div class="view-wrapper">
+    <!-- 列表视图 -->
+    <div class="list-view" id="listView">
+      <div class="welcome-card" id="welcomeCard">
+        <div class="welcome-emoji">👋</div>
+        <h2>你好！我是你的 AI 语法老师</h2>
+        <p>在 YouTube 上看到不懂的英文句子？</p>
+        <p>按 <kbd>Alt</kbd> + <kbd>G</kbd> 抓取当前字幕</p>
+        <p class="welcome-hint">我会为你拆解语法、翻译讲解 ✨</p>
+      </div>
+    </div>
+
+    <!-- 详情视图 -->
+    <div class="detail-view" id="detailView">
+      <!-- 原句卡 -->
+      <div class="dv-hero" id="dvHero">
+        <div class="dv-sentence-card">
+          <div class="dv-sentence-label">📖 原句</div>
+          <div class="dv-sentence-text" id="dvSentenceText"></div>
+          <div class="dv-meta" id="dvMeta"></div>
+          <!-- 手动 TTS 按钮（右上角） -->
+          <button class="dv-tts-btn" id="dvTtsBtn" title="朗读全文">
+            <svg class="dv-tts-icon-play" width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+            <svg class="dv-tts-icon-stop" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"
+              style="display:none;">
+              <rect x="6" y="6" width="12" height="12" rx="1" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <!-- AI 解析内容 -->
+      <div class="dv-content" id="dvContent">
+        <div class="dv-loading" id="dvLoading">
+          <div class="typing-indicator"><span></span><span></span><span></span></div>
+          <span>AI 老师正在解析...</span>
+        </div>
+        <div class="ai-body" id="dvAnswer"></div>
+      </div>
+      <!-- peek 下一张卡 -->
+      <div class="dv-peek-section" id="dvPeek" style="display:none;"></div>
+    </div>
+  </div>
+
+  <!-- 底部工具栏 -->
+  <footer class="toolbar">
+    <div class="toolbar-controls">
+      <button class="tts-btn" id="ttsToggleBtn" title="暂停/继续语音">
+        <svg class="tts-icon-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M8 5v14l11-7z" />
+        </svg>
+        <svg class="tts-icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"
+          style="display:none;">
+          <rect x="6" y="4" width="4" height="16"></rect>
+          <rect x="14" y="4" width="4" height="16"></rect>
+        </svg>
+      </button>
+    </div>
+    <div class="input-area">
+      <input type="text" class="chat-input" id="chatInput" placeholder="输入你的问题..." autocomplete="off">
+      <button class="send-btn" id="sendBtn" title="发送">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+      </button>
+    </div>
+  </footer>
+
+  <script src="modules/ai-api.js"></script>
+  <script src="modules/tts.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,26 @@
+# 依赖（如有）
+node_modules/
+npm-debug.log*
+
+# 操作系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 编辑器配置
+.vscode/settings.json
+.idea/
+*.suo
+*.user
+
+# 打包产物（不提交 crx/pem，通过 Release 分发）
+*.pem
+*.crx
+
+# 临时文件
+*.log
+*.tmp
+
+# Antigravity AI 工具目录（本地专用）
+.gemini/
+.agent/

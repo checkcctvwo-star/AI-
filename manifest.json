@@ -1,0 +1,60 @@
+{
+  "manifest_version": 3,
+  "name": "AI 语法老师 (AI Grammar Tutor)",
+  "version": "1.0.0",
+  "description": "YouTube 英语语法学习助手 — 按 Alt+G 捕获字幕，AI 老师为你拆解语法、翻译讲解",
+  "permissions": [
+    "sidePanel",
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "*://*.youtube.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.youtube.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+G"
+      },
+      "description": "打开 AI 老师侧边栏"
+    },
+    "capture-silent": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+G"
+      },
+      "description": "捕获当前字幕到 AI 老师（弹出确认提示，不中断观看）"
+    }
+  },
+  "action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "AI 语法老师"
+  },
+  "options_page": "options.html",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

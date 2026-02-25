@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 语法老师 — 设置</title>
+    <link rel="stylesheet" href="styles/shared.css">
+    <link rel="stylesheet" href="options.css">
+</head>
+
+<body>
+    <div class="options-container">
+        <header class="options-header">
+            <span class="logo">🎓</span>
+            <h1>AI 语法老师 设置</h1>
+        </header>
+
+        <!-- AI 模型配置 -->
+        <section class="settings-section">
+            <h2 class="section-title">
+                <span class="section-icon">🤖</span>
+                AI 模型配置
+            </h2>
+
+            <div class="form-group">
+                <label for="apiPreset">模型厂商</label>
+                <select id="apiPreset">
+                    <option value="deepseek" selected>DeepSeek ⭐ 推荐</option>
+                    <option value="openai">OpenAI</option>
+                    <option value="gemini">Gemini (OpenAI 兼容)</option>
+                    <option value="moonshot">Moonshot (Kimi)</option>
+                    <option value="groq">Groq（免费额度）</option>
+                    <option value="custom">自定义</option>
+                </select>
+                <span class="hint" id="presetHint">使用 DeepSeek 官方 API，只需填入你的 API Key</span>
+            </div>
+
+            <!-- 自定义端点（仅 custom 时显示） -->
+            <div class="form-group" id="customEndpointGroup" style="display:none;">
+                <label for="apiEndpoint">自定义 API 地址</label>
+                <input type="url" id="apiEndpoint" placeholder="https://your-api.com">
+                <span class="hint">OpenAI 兼容格式，自动追加 /v1/chat/completions</span>
+            </div>
+
+            <div class="form-group">
+                <label for="apiKey">API Key</label>
+                <div class="input-with-toggle">
+                    <input type="password" id="apiKey" placeholder="sk-xxxxx">
+                    <button type="button" class="toggle-visibility" id="toggleApiKey">👁</button>
+                </div>
+                <!-- 硅基流动推荐入口 -->
+                <div class="sfcf-tip">
+                    <span class="sfcf-tip-icon">🎁</span>
+                    <span class="sfcf-tip-text">没有 Key？<a href="https://cloud.siliconflow.cn/i/Pr2IU6mA" target="_blank"
+                            class="sfcf-link">点此注册硅基流动</a>，新用户可领免费额度，邀请码 <code>Pr2IU6mA</code></span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="modelSelect">模型</label>
+                <select id="modelSelect">
+                    <!-- 由 JS 动态填充 -->
+                </select>
+                <!-- 自定义模型名（仅 custom 或选了 "其他" 时显示） -->
+                <input type="text" id="modelCustomInput" placeholder="输入模型名称" style="display:none; margin-top:8px;">
+            </div>
+
+            <div class="form-group">
+                <label for="progressMode">Alt+Shift+G 进度显示模式</label>
+                <select id="progressMode">
+                    <option value="streaming">🌊 流式文字 — 实时显示 AI 回答内容</option>
+                    <option value="progress-bar">📊 数值进度条 — 显示百分比进度</option>
+                </select>
+                <span class="hint">按下 Alt+Shift+G 后，任务卡片的进度显示方式。</span>
+            </div>
+        </section>
+
+        <!-- 系统提示词（分段） -->
+        <section class="settings-section">
+            <h2 class="section-title">
+                <span class="section-icon">📋</span>
+                系统提示词
+            </h2>
+
+            <div class="form-group">
+                <label for="promptPersona">🧑‍🏫 老师人设</label>
+                <textarea id="promptPersona" rows="3" placeholder="描述 AI 扮演的角色和说话风格..."></textarea>
+                <span class="hint">定义 AI 老师的身份和说话风格。</span>
+            </div>
+
+            <div class="form-group">
+                <label for="promptFormat">📐 输出格式（含标注符号规则）</label>
+                <textarea id="promptFormat" rows="14" placeholder="定义输出结构和 [[词|注释|颜色]] 格式..."></textarea>
+                <span class="hint">定义 AI 的回答结构，包括 <code>[[词|注释|颜色]]</code> 批注格式说明。</span>
+            </div>
+
+            <!-- 合并预览（可折叠） -->
+            <details class="prompt-preview-details">
+                <summary>👁 查看合并后的完整提示词</summary>
+                <pre id="promptMergePreview" class="prompt-preview"></pre>
+            </details>
+        </section>
+
+        <!-- TTS 语音配置 -->
+        <section class="settings-section">
+            <h2 class="section-title">
+                <span class="section-icon">🔊</span>
+                语音合成 (TTS)
+            </h2>
+
+            <div class="form-group">
+                <label for="ttsEngine">TTS 引擎</label>
+                <select id="ttsEngine">
+                    <option value="browser">浏览器内置语音</option>
+                    <option value="api">自定义 TTS API</option>
+                </select>
+            </div>
+
+            <!-- 浏览器 TTS 选项 -->
+            <div id="browserTtsOptions">
+                <div class="form-group">
+                    <label for="ttsBrowserVoice">语音选择</label>
+                    <select id="ttsBrowserVoice">
+                        <option value="">自动选择中文语音</option>
+                    </select>
+                    <button type="button" class="btn-small" id="testBrowserTts">🔊 试听</button>
+                </div>
+
+                <div class="form-group">
+                    <label for="ttsRate">语速: <span id="ttsRateValue">1.0</span></label>
+                    <input type="range" id="ttsRate" min="0.5" max="2" step="0.1" value="1">
+                </div>
+
+                <div class="form-group">
+                    <label for="ttsPitch">音调: <span id="ttsPitchValue">1.0</span></label>
+                    <input type="range" id="ttsPitch" min="0.5" max="2" step="0.1" value="1">
+                </div>
+            </div>
+
+            <!-- 自定义 TTS API 选项 -->
+            <div id="apiTtsOptions" style="display:none;">
+                <div class="form-group">
+                    <label for="ttsApiEndpoint">TTS API 地址</label>
+                    <input type="url" id="ttsApiEndpoint" placeholder="https://api.openai.com">
+                    <span class="hint">兼容 OpenAI TTS 格式 (/v1/audio/speech)</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="ttsApiKey">TTS API Key</label>
+                    <input type="password" id="ttsApiKey" placeholder="sk-xxxxx">
+                </div>
+
+                <div class="form-group">
+                    <label for="ttsApiModel">模型</label>
+                    <input type="text" id="ttsApiModel" placeholder="tts-1" value="tts-1">
+                </div>
+
+                <div class="form-group">
+                    <label for="ttsApiVoice">声音</label>
+                    <input type="text" id="ttsApiVoice" placeholder="alloy" value="alloy">
+                </div>
+            </div>
+        </section>
+
+        <!-- 显示主题 -->
+        <section class="settings-section">
+            <h2 class="section-title">
+                <span class="section-icon">☀️</span>
+                显示主题
+            </h2>
+            <div class="theme-cards" id="uiThemeCards">
+                <div class="theme-card" data-theme="light">
+                    <div class="theme-card-icon">☀️</div>
+                    <div class="theme-card-name">白天</div>
+                </div>
+                <div class="theme-card" data-theme="dark">
+                    <div class="theme-card-icon">🌙</div>
+                    <div class="theme-card-name">夜间</div>
+                </div>
+                <div class="theme-card active" data-theme="system">
+                    <div class="theme-card-icon">💻</div>
+                    <div class="theme-card-name">跟随系统</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 批注配色主题 -->
+        <section class="settings-section">
+            <h2 class="section-title">
+                <span class="section-icon">🎨</span>
+                批注配色主题
+            </h2>
+            <div class="anno-theme-cards" id="annoThemeCards">
+                <div class="anno-theme-card active" data-anno-theme="default">
+                    <div class="anno-theme-name">标准</div>
+                    <div class="anno-swatches">
+                        <span class="swatch" style="background:#f59e0b;"></span>
+                        <span class="swatch" style="background:#3b82f6;"></span>
+                        <span class="swatch" style="background:#22c55e;"></span>
+                        <span class="swatch" style="background:#ef4444;"></span>
+                        <span class="swatch" style="background:#a855f7;"></span>
+                    </div>
+                </div>
+                <div class="anno-theme-card" data-anno-theme="pastel">
+                    <div class="anno-theme-name">柔和</div>
+                    <div class="anno-swatches">
+                        <span class="swatch" style="background:#f6c90e;"></span>
+                        <span class="swatch" style="background:#60a5fa;"></span>
+                        <span class="swatch" style="background:#4ade80;"></span>
+                        <span class="swatch" style="background:#f87171;"></span>
+                        <span class="swatch" style="background:#c084fc;"></span>
+                    </div>
+                </div>
+                <div class="anno-theme-card" data-anno-theme="vivid">
+                    <div class="anno-theme-name">高对比</div>
+                    <div class="anno-swatches">
+                        <span class="swatch" style="background:#b45309;"></span>
+                        <span class="swatch" style="background:#1d4ed8;"></span>
+                        <span class="swatch" style="background:#15803d;"></span>
+                        <span class="swatch" style="background:#b91c1c;"></span>
+                        <span class="swatch" style="background:#6d28d9;"></span>
+                    </div>
+                </div>
+                <div class="anno-theme-card" data-anno-theme="darkopt">
+                    <div class="anno-theme-name">暗夜</div>
+                    <div class="anno-swatches">
+                        <span class="swatch" style="background:#fbbf24;"></span>
+                        <span class="swatch" style="background:#93c5fd;"></span>
+                        <span class="swatch" style="background:#86efac;"></span>
+                        <span class="swatch" style="background:#fca5a5;"></span>
+                        <span class="swatch" style="background:#d8b4fe;"></span>
+                    </div>
+                </div>
+                <div class="anno-theme-card" data-anno-theme="mono">
+                    <div class="anno-theme-name">单色</div>
+                    <div class="anno-swatches">
+                        <span class="swatch" style="background:#6b7280;"></span>
+                        <span class="swatch" style="background:#6b7280;"></span>
+                        <span class="swatch" style="background:#6b7280;"></span>
+                        <span class="swatch" style="background:#6b7280;"></span>
+                        <span class="swatch" style="background:#6b7280;"></span>
+                    </div>
+                </div>
+            </div>
+            <p class="hint" style="margin-top:10px;">颜色对应：<span style="color:#f59e0b">■</span> 主语/名词 &nbsp;<span
+                    style="color:#3b82f6">■</span> 动词/谓语 &nbsp;<span style="color:#22c55e">■</span> 状语/副词 &nbsp;<span
+                    style="color:#ef4444">■</span> 从句/结构 &nbsp;<span style="color:#a855f7">■</span> 惯用表达</p>
+        </section>
+
+        <!-- 阅读样式 -->
+        <section class="settings-section">
+            <h2 class="section-title">
+                <span class="section-icon">📖</span>
+                阅读样式
+            </h2>
+
+            <div class="form-group">
+                <label>字体大小预设</label>
+                <div class="read-presets" id="readPresets">
+                    <div class="read-preset-card" data-preset="compact">
+                        <div class="rp-name">紧凑</div>
+                        <div class="rp-desc">13px · 1.52</div>
+                        <div class="rp-scene">小屏 / 高分屏</div>
+                    </div>
+                    <div class="read-preset-card active" data-preset="standard">
+                        <div class="rp-name">标准 ⭐</div>
+                        <div class="rp-desc">15px · 1.62</div>
+                        <div class="rp-scene">15.6寸 100%</div>
+                    </div>
+                    <div class="read-preset-card" data-preset="comfort">
+                        <div class="rp-name">舒适</div>
+                        <div class="rp-desc">16px · 1.70</div>
+                        <div class="rp-scene">长时间阅读</div>
+                    </div>
+                    <div class="read-preset-card" data-preset="large">
+                        <div class="rp-name">大字</div>
+                        <div class="rp-desc">18px · 1.75</div>
+                        <div class="rp-scene">外接屏 / 125%</div>
+                    </div>
+                    <div class="read-preset-card" data-preset="custom">
+                        <div class="rp-name">自定义</div>
+                        <div class="rp-desc">···</div>
+                        <div class="rp-scene">精细调整</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 自定义滑块（仅 custom 时显示） -->
+            <div id="readCustomOptions" style="display:none;">
+                <div class="form-group">
+                    <label for="readFontSize">字体大小: <span id="readFontSizeValue">15</span>px</label>
+                    <input type="range" id="readFontSize" min="12" max="22" step="0.5" value="15">
+                </div>
+                <div class="form-group">
+                    <label for="readLineHeight">行高: <span id="readLineHeightValue">1.62</span></label>
+                    <input type="range" id="readLineHeight" min="1.4" max="2.2" step="0.04" value="1.62">
+                </div>
+            </div>
+        </section>
+
+        <!-- 快捷键 -->
+        <section class="settings-section">
+            <h2 class="section-title">
+                <span class="section-icon">⌨️</span>
+                快捷键
+            </h2>
+            <div class="shortcut-info">
+                <div class="shortcut-row">
+                    <div class="shortcut-display">
+                        <kbd>Alt</kbd> + <kbd>G</kbd>
+                    </div>
+                    <p>打开 AI 老师侧边栏</p>
+                </div>
+                <div class="shortcut-row" style="margin-top:8px;">
+                    <div class="shortcut-display">
+                        <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd>
+                    </div>
+                    <p>捕获当前字幕并加入分析队列</p>
+                </div>
+                <button type="button" class="btn-secondary" id="customizeShortcut">自定义快捷键</button>
+                <span class="hint">将跳转到浏览器扩展快捷键设置页面</span>
+            </div>
+        </section>
+
+        <!-- 保存按钮 -->
+        <div class="save-area">
+            <button type="button" class="btn-primary" id="saveBtn">💾 保存设置</button>
+            <span class="save-status" id="saveStatus"></span>
+        </div>
+    </div>
+
+    <script src="options.js"></script>
+</body>
+
+</html>
